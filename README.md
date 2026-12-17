@@ -1,16 +1,39 @@
-# first_task
+# Posts & Comments Viewer: Flutter + GetX
 
-A new Flutter project.
+![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white)
+![GetX](https://img.shields.io/badge/state-GetX-8A2BE2)
 
-## Getting Started
+A small Flutter app built as a technical task for **Orax Technologies**. It fetches posts and their comments from a REST API and shows them in a list/detail layout. It demonstrates clean layering with GetX controllers and a dedicated API service.
 
-This project is a starting point for a Flutter application.
+## Features
 
-A few resources to get you started if this is your first Flutter project:
+- Fetches posts from the [JSONPlaceholder](https://jsonplaceholder.typicode.com/) REST API
+- A post detail page that loads the post's comments
+- Reactive loading and error states with GetX observables
+- Typed `Post` and `Comment` models with JSON parsing
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Architecture
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```
+lib/
+├── controllers/   # PostController, CommentController (GetX)
+├── models/        # Post, Comment
+├── services/      # ApiService: HTTP calls and JSON decoding
+└── screens/       # PostListPage, PostDetailPage
+```
+
+The data flows **Screen → Controller → Service → API**. Screens only observe controller state, and the network code lives in `ApiService`, so it's easy to mock in tests.
+
+## Getting started
+
+```bash
+git clone https://github.com/engr-furqan-dev/orax-technologies.git
+cd orax-technologies
+flutter pub get
+flutter run
+```
+
+## Tech stack
+
+Flutter · Dart 3 · GetX · http
